@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms</title>
+
+  <!-- Bootstrap CSS (Correct CDN Link) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Rooms Section -->
+  <div class="rooms-section bg-white pb-100">
+    <div class="auto-container">
+      <div class="row">
+        <!-- Room Block -->
+        <div class="room-block col-lg-6 col-md-6 col-sm-12">
+          <div class="inner-box">
+            <div class="image-box">
+              <figure class="image-2 room-image"><img src="images/resource/room-1.jpg" alt="Room 1"></figure>
+            </div>
+            <div class="content-box text-left">
+              <div class="pt-150 ps-2 pb-2">
+                <div class="sec-title  mb-2 light wow slideInUp">
+                  <span style="font-size: 10px;" class="sub-title mb-0 sub-title-no-before">Promotional Video</span>
+      
+                  <h2 class="fs-6 text-white" style="line-height: 25px;"> Book Hotal Rooms, <br>et Deals & Book
+                    Flights
+                    Online.</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Add other room blocks similarly -->
+      </div>
+    </div>
+  </div>
+
+
+  
+
+  <!-- Modal -->
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="imageModalLabel">Image Preview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImage" class="img-fluid" src="" alt="Modal Image">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button id="prevBtn" type="button" class="btn btn-primary">Previous</button>
+          <button id="nextBtn" type="button" class="btn btn-primary">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle with Popper (Correct CDN Link) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Script for Modal -->
+  <script>
+    const images = [
+      "images/resource/room-1.jpg",
+      "images/resource/room-2.jpg",
+      // Add other image URLs here
+    ];
+
+    let currentIndex = 0;
+
+    document.querySelectorAll('.room-image').forEach((img, index) => {
+      img.addEventListener('click', () => {
+        currentIndex = index;
+        document.getElementById('modalImage').src = images[currentIndex];
+        const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+        modal.show();
+      });
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      document.getElementById('modalImage').src = images[currentIndex];
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      document.getElementById('modalImage').src = images[currentIndex];
+    });
+  </script>
+
+</body>
+
+</html>

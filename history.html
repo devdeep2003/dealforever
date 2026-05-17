@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Design</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.container {
+    padding: 20px 30px;
+    position: relative;
+    width: 50%;
+}
+
+.container.left {
+    left: 19%;
+}
+
+.container.right {
+    left: 30%;
+}
+
+.container.left .content {
+    background-color: #14213d;
+    color: #fff;
+    padding: 15px 25px;
+    position: relative;
+    border-radius: 6px;
+}
+
+.container.right .content {
+    background-color: #14213d;
+    color: #fff;
+    padding: 15px 25px;
+    position: relative;
+    border-radius: 6px;
+}
+
+.content h2 {
+    margin: 0;
+    color: #fca311;
+    font-size: 16px;
+}
+
+.content h3 {
+    margin-top: 10px;
+    color: #fff;
+    font-size: 22px;
+}
+
+.content p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.middle-date {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    text-align: center;
+}
+
+.middle-date span {
+    background-color: #c58b48;
+    color: #fff;
+    padding: 8px 20px;
+    font-size: 18px;
+    border-radius: 6px;
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #c58b48;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    z-index: 0;
+}
+
+.container.left .content {
+    transform: translateX(-50%);
+}
+
+.container.right .content {
+    transform: translateX(50%);
+}
+
+/* For mobile view */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .container.left, .container.right {
+        left: 0%;
+    }
+
+    .container.left .content, .container.right .content {
+        transform: translateX(0);
+    }
+
+    .timeline:before {
+        left: 50px;
+    }
+
+    .middle-date span {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="timeline">
+    <div class="container left">
+        <div class="content">
+            <h2>15th July 2001</h2>
+            <h3>The Day We Started</h3>
+            <p>Leverage agile frameworks to provide a robust synopsis for high-level overviews...</p>
+        </div>
+    </div>
+   
+    <div class="container right">
+        <div class="content">
+            <h2>17th October 2002</h2>
+            <h3>First Case</h3>
+            <p>Bring to the table win-win survival strategies to ensure proactive domination...</p>
+        </div>
+    </div>
+    
+    <div class="container left">
+        <div class="content">
+            <h2>13th May 2014</h2>
+            <h3>New Partner Merging</h3>
+            <p>Capitalize on low hanging fruit to identify a ballpark value-added activity...</p>
+        </div>
+    </div>
+    <div class="middle-date">
+        <span>2014</span>
+    </div>
+    <div class="middle-date">
+        <span>2014</span>
+    </div>
+
+    <div class="middle-date">
+        <span>2014</span>
+    </div>
+    
+    <div class="container right">
+        <div class="content">
+            <h2>17th October 2002</h2>
+            <h3>First Case</h3>
+            <p>Bring to the table win-win survival strategies to ensure proactive domination...</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
